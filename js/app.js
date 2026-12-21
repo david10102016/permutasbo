@@ -65,7 +65,7 @@ async function interest(id) {
   if (!S.mine.some(m => m.status === 'active')) { sessionStorage.setItem('pending', JSON.stringify({ id })); toast('Primero publica tu permuta.'); location.hash = '#publicar'; return; }
   modal(close => { const sel = h('select', {}, ...S.mine.filter(m => m.status === 'active').map(m => h('option', { value: m.id }, `${dname(m.dept_code)}, ${m.attrs.subject}`))), cf = contactFields();
     const go = h('button', { class: 'btn', onclick: async () => { go.disabled = true; const { error } = await sb.rpc('request_contact', { p_from: sel.value, p_to: id, ...cf.get() });
-      if (error) { err(error); go.disabled = false; return; } toast('Solicitud enviada.'); close('ok'); } }, 'Enviar solicitud');
+      if (error) { err(error); go.disabled = false; return; } toast('Solicitud enviada.'); close('ok'); if (location.hash === '#panel') panel(); } }, 'Enviar solicitud');
     return [h('h2', {}, 'Pedir contacto'), h('p', { class: 'warn' }, 'Nunca pagues por una permuta.'),
       h('label', {}, 'Tu permuta', sel), ...cf.nodes, h('div', { class: 'row' }, h('button', { class: 'btn ghost', onclick: () => close('no') }, 'Cancelar'), go)]; });
 }

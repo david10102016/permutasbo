@@ -1,4 +1,4 @@
-const V='permutas-v15',SHELL=['./','index.html','css/styles.css','js/app.js','js/config.js','js/map.js','fonts/atkinson-400.woff2','fonts/atkinson-700.woff2','fonts/bitter-700.woff2','fonts/tiza.woff2','js/stats.js','icons/hero.svg','js/vendor/supabase.js','icons/icons.svg','icons/icon.svg','manifest.webmanifest'];
+const V='permutas-v16',SHELL=['./','index.html','css/styles.css','js/app.js','js/config.js','js/map.js','fonts/atkinson-400.woff2','fonts/atkinson-700.woff2','fonts/bitter-700.woff2','fonts/tiza.woff2','js/stats.js','icons/hero.svg','js/vendor/supabase.js','icons/icons.svg','icons/icon.svg','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.hostname.endsWith('supabase.co')||u.hostname.endsWith('google.com'))return;
