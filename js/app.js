@@ -45,7 +45,7 @@ async function ensureTerms() {
   if (S.profile?.terms_version === TERMS_VERSION) return true;
   const r = await modal(close => { const cb = h('input', { type: 'checkbox' }), ok = h('button', { class: 'btn', disabled: true, onclick: () => close('ok') }, 'Continuar');
     cb.addEventListener('change', () => ok.disabled = !cb.checked);
-    return [h('h2', {}, 'Antes de continuar'), h('p', {}, 'Esta plataforma no verifica identidad ni garantiza las publicaciones. Nunca publiques datos personales ni pagues por una permuta. Tu contacto solo se comparte si tú aceptas. La plataforma solo cruza información: los acuerdos los hacen las dos partes en privado.'),
+    return [h('h2', {}, 'Antes de continuar'), h('p', {}, 'Esta plataforma no verifica identidad. Nunca publiques datos personales ni pagues por una permuta. Tu contacto solo se comparte si tú aceptas. La plataforma solo cruza información: los acuerdos los hacen las dos partes en privado.'),
       h('label', { class: 'chk' }, cb, 'Entiendo y acepto las condiciones'), h('div', { class: 'row' }, h('button', { class: 'btn ghost', onclick: () => close('no') }, 'Cancelar'), ok)]; });
   if (r !== 'ok') return false;
   const { error } = await sb.rpc('accept_terms', { v: TERMS_VERSION }); if (error) { err(error); return false; }
@@ -189,7 +189,7 @@ const safety = () => app.replaceChildren(h('h1', {}, 'Cómo permutar con segurid
   'Tu contacto solo se comparte cuando ambos aceptan. Nunca lo publiques en otro lugar de la plataforma.',
   'Nunca pagues dinero por una permuta. Si te lo piden, repórtalo desde la pantalla de contacto.',
   'Cuando termines, toca "Ya permuté" para retirar tu publicación.'].map(t => h('li', {}, t))),
-  h('p', { class: 'hint' }, 'Esta plataforma es un tablón de anuncios: no verifica identidad, no interviene en los acuerdos y no garantiza ninguna publicación.'));
+  h('p', { class: 'hint' }, 'Esta plataforma es un tablón de anuncios: no verifica identidad y no interviene en los acuerdos.'));
 
 const terms = () => app.replaceChildren(h('h1', {}, 'Condiciones de uso'), h('p', { class: 'warn' }, 'Borrador pendiente de revisión legal.'), h('ol', {}, ...[
   'Permutas BO es un tablón de anuncios para el magisterio boliviano. Solo cruza información.',
